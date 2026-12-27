@@ -17,6 +17,7 @@ import type { Reco } from "./reco/verify";
 import { loadSettings, saveSettings, Settings } from "./settings";
 import { loadSyncTimes, MissingSettings, SyncResult, SyncSource, SyncTimes, timeAgo } from "./sync";
 import { Item, ITEM_TYPES, ItemType, Log, TYPE_LABEL } from "./types";
+import { toggleVerYa, useVerYa } from "./verYa";
 import BookForm from "./ui/BookForm";
 import BottomNav from "./ui/BottomNav";
 import Category from "./ui/Category";
@@ -76,6 +77,7 @@ export default function App() {
     if (busyRef.current) setBanner({ text: m, done: false });
   }, []);
   const userCovers = useUserCovers();
+  const verYa = useVerYa();
 
   // Lo que se muestra: manga repetido (Excel + MAL) fundido y portadas elegidas a mano por encima de las automáticas
   const shown = useMemo(
@@ -314,6 +316,7 @@ export default function App() {
               onClick: () => sync(upd!.fn),
             }}
             openData={() => go({ v: "data" })}
+            verYa={catType === "anime" ? verYa : undefined}
           />
         )}
         {base.v === "reco" && (
@@ -425,6 +428,8 @@ export default function App() {
             await deleteBook(key);
             back();
           }}
+          inVerYa={verYa.includes(view.key)}
+          onVerYa={toggleVerYa}
         />
       )}
       {view.v === "book" && (

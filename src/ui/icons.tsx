@@ -75,6 +75,13 @@ export const IconEdit = () => (
   </svg>
 );
 
+/** «Ver ya»: un rayo */
+export const IconBolt = () => (
+  <svg {...svg} aria-hidden>
+    <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+  </svg>
+);
+
 export const IconCheck = () => (
   <svg {...svg} aria-hidden>
     <path d="M20 6 9 17l-5-5" />
