@@ -5,7 +5,8 @@ import { AGAIN_LABEL, isAgain, isBookSource, Item, STATUS_LABEL, TYPE_LABEL } fr
 import Cover from "./Cover";
 import CoverPicker from "./CoverPicker";
 import { scoreText } from "./format";
-import { IconBack, IconCheck, IconEdit, IconExternal, IconImage, IconTrash } from "./icons";
+import { canVerYa } from "../verYa";
+import { IconBack, IconBolt, IconCheck, IconEdit, IconExternal, IconImage, IconTrash } from "./icons";
 
 const SOURCE_LABEL: Record<string, string> = {
   "wikipedia-es": "Wikipedia (CC BY-SA)",
@@ -78,9 +79,11 @@ interface Props {
   onEdit: (key: string) => void;
   onMarkRead: (key: string, score: number | null, date: string) => Promise<void>;
   onDelete: (key: string) => Promise<void>;
+  inVerYa: boolean;
+  onVerYa: (key: string) => Promise<void>;
 }
 
-export default function Detail({ item, settings, onBack, onEdit, onMarkRead, onDelete }: Props) {
+export default function Detail({ item, settings, onBack, onEdit, onMarkRead, onDelete, inVerYa, onVerYa }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [picking, setPicking] = useState(false);
   const [marking, setMarking] = useState(false); // «Marcar como leído»: pide nota y fecha
@@ -162,8 +165,24 @@ export default function Detail({ item, settings, onBack, onEdit, onMarkRead, onD
                 )}
                 <span className={`status-pill ${item.status}`}>{STATUS_LABEL[item.status]}</span>
                 {isAgain(item) && <span className="status-pill again">{AGAIN_LABEL[item.type]}</span>}
+                {inVerYa && canVerYa(item) && <span className="status-pill now">Ver ya</span>}
               </p>
             </div>
+
+            {canVerYa(item) && (
+              <div className="book-actions">
+                <div className="row-actions">
+                  <button
+                    className={`verya-btn ${inVerYa ? "tonal on" : ""}`}
+                    aria-pressed={inVerYa}
+                    onClick={() => act(() => onVerYa(item.key))}
+                  >
+                    <IconBolt /> {inVerYa ? "Quitar de Ver ya" : "Ver ya"}
+                  </button>
+                </div>
+                {error && <p className="warn" role="alert">{error}</p>}
+              </div>
+            )}
 
             {isBookSource(item) && (
               <div className="book-actions">

@@ -333,6 +333,7 @@ main.book, main.movie { padding-bottom: 104px; } /* hueco para «Añadir libro»
 }
 .chip.on { background: var(--c, var(--accent)); color: var(--on-cat); box-shadow: none; font-weight: 600; }
 .chip-n { font-size: 0.78rem; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.chip svg { width: 15px; height: 15px; margin: 0 4px -2px -2px; }
 .author-filter { position: relative; flex-direction: row; align-items: center; color: var(--muted); }
 .author-filter svg { position: absolute; left: 13px; width: 18px; height: 18px; pointer-events: none; }
 .author-filter select {
@@ -363,6 +364,12 @@ main.book, main.movie { padding-bottom: 104px; } /* hueco para «Añadir libro»
   padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 .cover.ph + .badge { background: var(--surface); color: var(--ink); } /* sobre el relleno del mismo color */
+.badge.now { right: auto; left: 6px; display: grid; place-items: center; padding: 3px; }
+.badge.now svg { width: 14px; height: 14px; fill: currentColor; }
+.cover.ph ~ .badge.now { background: var(--surface); color: var(--ink); }
+.status-pill.now { background: var(--c); color: var(--on-cat); box-shadow: none; }
+.verya-btn svg { width: 18px; height: 18px; }
+.verya-btn.on svg { fill: currentColor; }
 .bar { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.5); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--c); border-radius: 2px; }
 .cover.ph ~ .bar span { background: #fff; }
